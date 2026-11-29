@@ -41,6 +41,13 @@ COUNT_EN high puts the six counter bits on `uo[7:2]`, bit 0 on `uo[2]`; when it 
 outputs are low. The counter can then be watched on a logic analyzer or the demo board's
 display, or used as a clock divider: `uo[2]` toggles every clock while the counter runs.
 
+The two highest of those outputs can carry the inverted PWM signals instead. PWM0_INV high puts
+the inverse of PWM 0 on `uo[6]` in place of counter bit 4, and PWM1_INV high puts the inverse of
+PWM 1 on `uo[7]` in place of counter bit 5, each with or without COUNT_EN. That gives a
+complementary pair for one output with a 5-bit count beside it, or for both with a 4-bit count,
+so a circuit outside the chip can still follow the phase of the period as long as FREQUENCY is
+kept within the bits that remain (31 or 15).
+
 A reset loads usable values into
 the registers and clears the counter, so the design does something visible without being
 programmed.
@@ -53,9 +60,13 @@ programmed.
 | `ui[1]` | STROBE: a rising edge shifts DATA in |
 | `ui[2]` | DISABLE: high stops the counter |
 | `ui[3]` | COUNT_EN: high shows the counter on `uo[7:2]` |
+| `ui[4]` | PWM0_INV: high puts the inverted PWM 0 on `uo[6]` |
+| `ui[5]` | PWM1_INV: high puts the inverted PWM 1 on `uo[7]` |
 | `uo[0]` | PWM 0 |
 | `uo[1]` | PWM 1 |
-| `uo[7:2]` | counter bits 5:0 while COUNT_EN is high, otherwise low |
+| `uo[5:2]` | counter bits 3:0 while COUNT_EN is high, otherwise low |
+| `uo[6]` | inverted PWM 0 while PWM0_INV is high; otherwise counter bit 4 while COUNT_EN is high, otherwise low |
+| `uo[7]` | inverted PWM 1 while PWM1_INV is high; otherwise counter bit 5 while COUNT_EN is high, otherwise low |
 
 ## How to test
 
@@ -65,7 +76,8 @@ board's 7-segment display blink with different on and off times.
 To try other patterns, raise DISABLE, strobe in 24 new register bits and lower DISABLE again.
 
 Raise COUNT_EN to see the counter on the other six segments: it counts from 0 to FREQUENCY and
-starts again.
+starts again. Raise PWM0_INV or PWM1_INV to see segment G or the decimal point blink opposite
+to segment A or B.
 
 ## External hardware
 
