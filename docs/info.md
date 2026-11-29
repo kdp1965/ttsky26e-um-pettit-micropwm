@@ -32,5 +32,5 @@ Disable the PWM, Strobe in different control register values and re-enable to se
 
 ## External hardware
 
-7-Segment display on the demo board.  A WebSerial app will be created once the chip is available.
+7-Segment display and ui_in switches on the demo board.  A WebSerial app will be created once the chip is available.
 
