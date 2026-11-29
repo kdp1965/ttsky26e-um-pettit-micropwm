@@ -13,11 +13,14 @@ a 6-bit counter.  The registers are:
  | PWM1_HI_CNT  | Count where PWM1 out goes HIGH                  |
  | PWM1_LOW_CNT | Count where PWM1 out goes LOW                   |
 
-There are three inputs ... DISABLE, DATA and STROBE.  The DISABLE input stops
+There are four inputs ... DISABLE, DATA, STROBE and COUNT_EN.  The DISABLE input stops
 the counter so new PWM data can be loaded.  The DATA and STROBE inputs are used to shift in
 new control register data.  The next bit of data is presented on DATA and is sampled at the 
 rising edge of STROBE.  Data is shifted MSB first and is shifted in the order:  PWM1_LOW_COUNT,
 PWM1_HIGH_COUNT, PWM0_LOW_COUNT, FREQUENCY.  The FREQUENCY match also sets PWM0 HIGH.
+
+The 6-bit counter is also available on uo_out[7:2] (counter bit 0 on uo_out[2]) when COUNT_EN
+(ui_in[3]) is HIGH.  With COUNT_EN LOW those six outputs are LOW.
 
 Issuing a reset will pre-load "sane" values into
 the control registers and zero the counter so a quick demo / test is possible.
@@ -29,6 +32,8 @@ frequency and duty cycle values to make two of the 7-segment LEDs blink with dif
 on/off times.
 
 Disable the PWM, Strobe in different control register values and re-enable to see different 2-output patterns.
+
+Set COUNT_EN (ui_in[3]) HIGH to see the counter on the other six segments: it counts from 0 to FREQUENCY and starts again.
 
 ## External hardware
 

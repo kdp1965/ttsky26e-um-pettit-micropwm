@@ -2,7 +2,7 @@
 
 # Micro PWM
 
-A single-channel PWM with two outputs, drawn in [Wokwi](https://wokwi.com/projects/481793265415286785)
+A single-channel PWM with two outputs and a view of its counter, drawn in [Wokwi](https://wokwi.com/projects/481793265415286785)
 and small enough for a Tiny Tapeout sky130 **micro tile** (a quarter of a 1x1 tile, with only
 `clk`, `rst_n`, `ui_in` and `uo_out`). It is submitted to the ttsky26e shuttle as
 `tt_um_pettit_micropwm`.
@@ -35,7 +35,13 @@ The four registers form one 24-bit shift register. Each rising edge of STROBE (d
 clock domain) shifts in the bit on DATA. Each register is sent most significant bit first, in
 the order PWM1_LOW_CNT, PWM1_HI_CNT, PWM0_LOW_CNT, FREQUENCY.
 
-DISABLE stops the counter so that new values can be loaded. A reset loads usable values into
+DISABLE stops the counter so that new values can be loaded.
+
+COUNT_EN high puts the six counter bits on `uo[7:2]`, bit 0 on `uo[2]`; when it is low those
+outputs are low. The counter can then be watched on a logic analyzer or the demo board's
+display, or used as a clock divider: `uo[2]` toggles every clock while the counter runs.
+
+A reset loads usable values into
 the registers and clears the counter, so the design does something visible without being
 programmed.
 
@@ -46,8 +52,10 @@ programmed.
 | `ui[0]` | DATA: the next register bit |
 | `ui[1]` | STROBE: a rising edge shifts DATA in |
 | `ui[2]` | DISABLE: high stops the counter |
+| `ui[3]` | COUNT_EN: high shows the counter on `uo[7:2]` |
 | `uo[0]` | PWM 0 |
 | `uo[1]` | PWM 1 |
+| `uo[7:2]` | counter bits 5:0 while COUNT_EN is high, otherwise low |
 
 ## How to test
 
@@ -55,6 +63,9 @@ Supply a 50 Hz clock and issue a reset. The reset values make two segments of th
 board's 7-segment display blink with different on and off times.
 
 To try other patterns, raise DISABLE, strobe in 24 new register bits and lower DISABLE again.
+
+Raise COUNT_EN to see the counter on the other six segments: it counts from 0 to FREQUENCY and
+starts again.
 
 ## External hardware
 

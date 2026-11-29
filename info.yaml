@@ -18,7 +18,7 @@ pinout:
   ui[0]: "DATA"
   ui[1]: "STROBE"
   ui[2]: "DISABLE"
-  ui[3]: ""
+  ui[3]: "COUNT_EN"
   ui[4]: ""
   ui[5]: ""
   ui[6]: ""
@@ -27,12 +27,12 @@ pinout:
   # Outputs
   uo[0]: "pwm_0"
   uo[1]: "pwm_1"
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[2]: "count[0] (when COUNT_EN is high)"
+  uo[3]: "count[1] (when COUNT_EN is high)"
+  uo[4]: "count[2] (when COUNT_EN is high)"
+  uo[5]: "count[3] (when COUNT_EN is high)"
+  uo[6]: "count[4] (when COUNT_EN is high)"
+  uo[7]: "count[5] (when COUNT_EN is high)"
 
   # Bidirectional pins
   uio[0]: ""
