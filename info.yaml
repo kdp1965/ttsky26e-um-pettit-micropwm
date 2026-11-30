@@ -21,7 +21,7 @@ pinout:
   ui[3]: "COUNT_EN"
   ui[4]: "PWM0_INV"
   ui[5]: "PWM1_INV"
-  ui[6]: ""
+  ui[6]: "TRIGGER"
   ui[7]: ""
 
   # Outputs
